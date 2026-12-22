@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shreyanshi Chavan | Data Analyst</title>
+
+    <style>
+        :root {
+            --bg: #10121f;
+            --surface: #191d30;
+            --card: #22273d;
+            --text: #f4f1ff;
+            --muted: #b4bdd6;
+            --accent: #b7a0ff;
+            --lime: #d5f69a;
+            --border: #343c58;
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f3fc;
+            --surface: #ffffff;
+            --card: #eae6f9;
+            --text: #201b35;
+            --muted: #535571;
+            --accent: #6841cf;
+            --lime: #426b16;
+            --border: #d5cfe8;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 80px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            background: var(--accent);
+            color: var(--bg);
+            font-size: 24px;
+            font-weight: 800;
+            padding: 8px 16px;
+            border-radius: 14px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .theme-btn {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px 14px;
+            font-size: 18px;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+            padding: 85px 0;
+        }
+
+        .label {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .status {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            background: var(--lime);
+            border-radius: 50%;
+            margin-right: 7px;
+            box-shadow: 0 0 12px var(--lime);
+        }
+
+        h1 {
+            font-size: clamp(48px, 6.5vw, 90px);
+            line-height: 1.05;
+            letter-spacing: -4px;
+            margin: 20px 0;
+        }
+
+        h1 span {
+            color: var(--accent);
+        }
+
+        h2 {
+            font-size: clamp(32px, 4vw, 54px);
+            letter-spacing: -2px;
+            line-height: 1.15;
+            margin: 12px 0 20px;
+        }
+
+        h3 {
+            font-size: 23px;
+            margin: 8px 0;
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .intro {
+            font-size: 21px;
+            max-width: 520px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .primary {
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            padding: 13px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .primary:hover {
+            transform: translateY(-3px);
+        }
+
+        .outline {
+            border: 1px solid var(--border);
+            padding: 13px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* INTERACTIVE SALES EXPLORER */
+
+        .console {
+            background:
+                radial-gradient(
+                    ellipse at top right,
+                    #8060cb35,
+                    transparent 65%
+                ),
+                var(--surface);
+
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 15px 50px #00000025;
+        }
+
+        .console-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .dots i {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .dots i:nth-child(2) {
+            opacity: 0.6;
+        }
+
+        .dots i:nth-child(3) {
+            opacity: 0.3;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .tabs button {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 7px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .tabs button.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+            font-weight: 700;
+        }
+
+        .value {
+            font-size: clamp(35px, 4vw, 58px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.2;
+        }
+
+        .caption {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .chart {
+            display: flex;
+            align-items: flex-end;
+            height: 200px;
+            gap: 10px;
+            padding-top: 10px;
+
+            background: repeating-linear-gradient(
+                to top,
+                transparent 0px,
+                transparent 39px,
+                var(--border) 40px,
+                transparent 41px
+            );
+        }
+
+        .bar-col {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .bar {
+            width: 75%;
+            min-height: 4px;
+            border: none;
+            border-radius: 8px 8px 3px 3px;
+            background: linear-gradient(
+                180deg,
+                var(--accent),
+                #7762c5
+            );
+            transition: filter 0.2s;
+        }
+
+        .bar:hover {
+            filter: brightness(1.3);
+        }
+
+        .bar.selected {
+            background: linear-gradient(
+                180deg,
+                var(--lime),
+                #84a955
+            );
+        }
+
+        .bar-label {
+            font-size: 11px;
+            color: var(--muted);
+            text-align: center;
+            min-height: 26px;
+            overflow-wrap: anywhere;
+            line-height: 1.2;
+        }
+
+        .chart-detail {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        #detail {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            scroll-margin-top: 15px;
+        }
+
+        .section {
+            padding: 55px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .tile {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .tile:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        /* SKILLS */
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .skill-number {
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* PROJECT */
+
+        .project {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chips span {
+            border: 1px solid var(--border);
+            padding: 5px 12px;
+            border-radius: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .stats .tile {
+            padding: 14px;
+        }
+
+        .stats strong {
+            display: block;
+            color: var(--accent);
+            font-size: clamp(20px, 2.5vw, 34px);
+            letter-spacing: -1.5px;
+        }
+
+        .stats small {
+            color: var(--muted);
+        }
+
+        .preview {
+            width: 100%;
+            border: 1px solid var(--border);
+            background: var(--card);
+            padding: 8px;
+            border-radius: 16px;
+            cursor: zoom-in;
+        }
+
+        .preview img {
+            width: 100%;
+            display: block;
+            border-radius: 9px;
+        }
+
+        /* INSIGHTS */
+
+        .findings {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 30px;
+            margin: 35px 0;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 22px 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* DASHBOARD POPUP */
+
+        dialog {
+            width: min(96vw, 1500px);
+            max-width: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 12px 12px;
+        }
+
+        dialog::backdrop {
+            background: #080a13cc;
+        }
+
+        dialog img {
+            width: 100%;
+            display: block;
+        }
+
+        #close {
+            position: absolute;
+            right: 12px;
+            top: 2px;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 28px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 850px) {
+
+            .hero,
+            .project {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 40px 0;
+            }
+
+            .skills {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .navbar {
+                padding: 12px 0;
+            }
+
+            .section {
+                padding: 35px 0;
+            }
+        }
+
+        @media (max-width: 520px) {
+
+            .stats,
+            .findings {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            .console {
+                padding: 16px;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <div class="container navbar">
+
+            <a class="logo" href="#home">SC</a>
+
+            <nav>
+                <a href="#skills">Skills</a>
+                <a href="#project">Project</a>
+                <a href="#insights">Insights</a>
+                <a href="#contact">Contact</a>
+
+                <button
+                    class="theme-btn"
+                    id="theme"
+                    aria-label="Switch color theme">
+                    ☼
+                </button>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- HERO -->
+
+        <section class="hero" id="home">
+
+            <div>
+
+                <div class="label">
+                    <span class="status"></span>
+                    DATA ANALYST PORTFOLIO
+                </div>
+
+                <h1>
+                    Data into
+                    <span>decisions.</span>
+                </h1>
+
+                <p class="intro">
+                    I'm Shreyanshi Chavan, an aspiring Data Analyst
+                    exploring retail performance through Python,
+                    SQL and Power BI.
+                </p>
+
+                <div class="actions">
+
+                    <a class="primary" href="#project">
+                        Explore Project ↗
+                    </a>
+
+                    <a
+                        class="outline"
+                        href="https://github.com/shreyanshichavan"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        GitHub Profile ↗
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- INTERACTIVE CHART -->
+
+            <div class="console">
+
+                <div class="console-head">
+
+                    <span>RETAIL DATA STUDIO / 01</span>
+
+                    <span class="dots">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                    </span>
+
+                </div>
+
+                <h3>Sales Explorer</h3>
+
+                <div class="tabs" id="views">
+
+                    <button
+                        data-view="year"
+                        class="active">
+
+                        Year
+
+                    </button>
+
+                    <button data-view="category">
+                        Category
+                    </button>
+
+                    <button data-view="region">
+                        Region
+                    </button>
+
+                </div>
+
+                <div class="value" id="value"></div>
+
+                <div class="caption" id="caption"></div>
+
+                <div class="tabs" id="years"></div>
+
+                <div class="chart" id="chart"></div>
+
+                <div class="chart-detail">
+
+                    <span>Hover or click a bar</span>
+
+                    <strong id="detail"></strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SKILLS -->
+
+        <section class="section" id="skills">
+
+            <div class="label">
+                01 / TOOLKIT
+            </div>
+
+            <h2>Skills & Technologies</h2>
+
+            <div class="skills">
+
+                <article class="tile">
+
+                    <span class="skill-number">01</span>
+
+                    <h3>Python</h3>
+
+                    <p>
+                        Pandas, NumPy, Matplotlib and Seaborn
+                    </p>
+
+                </article>
+
+                <article class="tile">
+
+                    <span class="skill-number">02</span>
+
+                    <h3>SQL</h3>
+
+                    <p>
+                        PostgreSQL and business queries
+                    </p>
+
+                </article>
+
+                <article class="tile">
+
+                    <span class="skill-number">03</span>
+
+                    <h3>Power BI</h3>
+
+                    <p>
+                        Interactive dashboards and KPI reporting
+                    </p>
+
+                </article>
+
+                <article class="tile">
+
+                    <span class="skill-number">04</span>
+
+                    <h3>Excel</h3>
+
+                    <p>
+                        Data cleaning and preparation
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECT -->
+
+        <section class="section" id="project">
+
+            <div class="label">
+                02 / FEATURED PROJECT
+            </div>
+
+            <h2>Retail Sales Analytics</h2>
+
+            <div class="project">
+
+                <div>
+
+                    <p>
+                        An end-to-end business analytics project
+                        covering 40,000 retail records from
+                        2023 to 2025.
+                    </p>
+
+                    <div class="chips">
+
+                        <span>Python</span>
+                        <span>PostgreSQL</span>
+                        <span>Power BI</span>
+                        <span>Excel</span>
+
+                    </div>
+
+                    <div class="stats">
+
+                        <div class="tile">
+
+                            <small>Total Sales</small>
+
+                            <strong>₹78.32 Cr</strong>
+
+                        </div>
+
+                        <div class="tile">
+
+                            <small>Total Profit</small>
+
+                            <strong>₹15.23 Cr</strong>
+
+                        </div>
+
+                        <div class="tile">
+
+                            <small>Profit Margin</small>
+
+                            <strong>19.45%</strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="actions">
+
+                        <a
+                            class="primary"
+                            href="https://github.com/shreyanshichavan/Business_Analytics_Project"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            View GitHub Project ↗
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <button
+                        class="preview"
+                        id="preview"
+                        aria-label="Enlarge Power BI dashboard">
+
+                        <img
+                            src="dashboard.png"
+                            alt="Retail Sales Analytics Power BI Dashboard">
+
+                    </button>
+
+                    <p>
+                        Click dashboard to enlarge
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BUSINESS INSIGHTS -->
+
+        <section class="section" id="insights">
+
+            <div class="label">
+                03 / BUSINESS FINDINGS
+            </div>
+
+            <h2>Key Insights</h2>
+
+            <div class="findings">
+
+                <article class="tile">
+
+                    <span class="skill-number">
+                        01 / CATEGORY
+                    </span>
+
+                    <h3>Electronics leads</h3>
+
+                    <p>
+                        Electronics generated the highest
+                        sales among all categories.
+                    </p>
+
+                </article>
+
+                <article class="tile">
+
+                    <span class="skill-number">
+                        02 / REGION
+                    </span>
+
+                    <h3>West ranks first</h3>
+
+                    <p>
+                        West was the leading region
+                        by total sales.
+                    </p>
+
+                </article>
+
+                <article class="tile">
+
+                    <span class="skill-number">
+                        03 / PRODUCT
+                    </span>
+
+                    <h3>Laptop leads products</h3>
+
+                    <p>
+                        Laptop ranked first among
+                        products by sales value.
+                    </p>
+
+                </article>
+
+                <article class="tile">
+
+                    <span class="skill-number">
+                        04 / TREND
+                    </span>
+
+                    <h3>Sales partially recovered</h3>
+
+                    <p>
+                        Annual sales increased in 2025
+                        after declining in 2024.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+
+        <section class="contact" id="contact">
+
+            <div class="label">
+                04 / CONTACT
+            </div>
+
+            <h2>Let's Connect.</h2>
+
+            <p>
+                Open to opportunities in data analytics.
+            </p>
+
+            <div class="actions">
+
+                <a
+                    class="primary"
+                    href="mailto:shreyanshichavan27@gmail.com">
+
+                    Email Me ↗
+
+                </a>
+
+                <a
+                    class="outline"
+                    href="https://github.com/shreyanshichavan"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    GitHub ↗
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div class="container">
+            © Shreyanshi Chavan · Data Analyst Portfolio
+        </div>
+    </footer>
+
+    <!-- DASHBOARD POPUP -->
+
+    <dialog id="viewer">
+
+        <button
+            id="close"
+            aria-label="Close dashboard">
+
+            ×
+
+        </button>
+
+        <img
+            src="dashboard.png"
+            alt="Enlarged Power BI Dashboard">
+
+    </dialog>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const data = {
+
+            "2023": {
+
+                sales: 267802960.94,
+
+                category: {
+                    "Electronics": 157207308.92,
+                    "Fashion": 10416653.14,
+                    "Furniture": 53050931.36,
+                    "Home Appliances": 39672360.58,
+                    "Sports": 7455706.94
+                },
+
+                region: {
+                    "East": 54665217.64,
+                    "North": 71265947.40,
+                    "South": 67477324.45,
+                    "West": 74394471.45
+                }
+
+            },
+
+            "2024": {
+
+                sales: 256932382.62,
+
+                category: {
+                    "Electronics": 147027985.76,
+                    "Fashion": 10468974.46,
+                    "Furniture": 50531750.73,
+                    "Home Appliances": 41126266.11,
+                    "Sports": 7777405.56
+                },
+
+                region: {
+                    "East": 50071629.76,
+                    "North": 66788777.52,
+                    "South": 61121157.83,
+                    "West": 78950817.51
+                }
+
+            },
+
+            "2025": {
+
+                sales: 258437745.97,
+
+                category: {
+                    "Electronics": 147428554.10,
+                    "Fashion": 10803191.02,
+                    "Furniture": 50780620.45,
+                    "Home Appliances": 41931073.01,
+                    "Sports": 7494307.39
+                },
+
+                region: {
+                    "East": 50866099.48,
+                    "North": 67770327.77,
+                    "South": 62310170.27,
+                    "West": 77491148.45
+                }
+
+            }
+
+        };
+
+        let view = "year";
+
+        let selectedYear = "All";
+
+        const years = Object.keys(data);
+
+        function money(value) {
+
+            return "₹" +
+
+                (value / 10000000).toFixed(2) +
+
+                " Cr";
+
+        }
+
+        function getSeries() {
+
+            if (view === "year") {
+
+                return Object.fromEntries(
+
+                    years.map(year => [
+
+                        year,
+
+                        data[year].sales
+
+                    ])
+
+                );
+
+            }
+
+            const result = {};
+
+            const selected =
+
+                selectedYear === "All"
+
+                    ? years
+
+                    : [selectedYear];
+
+            selected.forEach(year => {
+
+                Object.entries(data[year][view])
+
+                    .forEach(([name, value]) => {
+
+                        result[name] =
+
+                            (result[name] || 0) + value;
+
+                    });
+
+            });
+
+            return Object.fromEntries(
+
+                Object.entries(result)
+
+                    .sort((a, b) => b[1] - a[1])
+
+            );
+
+        }
+
+        function renderChart() {
+
+            const chart =
+
+                document.getElementById("chart");
+
+            const filters =
+
+                document.getElementById("years");
+
+            const detail =
+
+                document.getElementById("detail");
+
+            chart.replaceChildren();
+
+            filters.replaceChildren();
+
+            document
+
+                .querySelectorAll("#views button")
+
+                .forEach(button => {
+
+                    button.classList.toggle(
+
+                        "active",
+
+                        button.dataset.view === view
+
+                    );
+
+                });
+
+            if (view !== "year") {
+
+                ["All", ...years].forEach(year => {
+
+                    const button =
+
+                        document.createElement("button");
+
+                    button.textContent = year;
+
+                    button.classList.toggle(
+
+                        "active",
+
+                        selectedYear === year
+
+                    );
+
+                    button.onclick = () => {
+
+                        selectedYear = year;
+
+                        renderChart();
+
+                    };
+
+                    filters.appendChild(button);
+
+                });
+
+            }
+
+            const entries =
+
+                Object.entries(getSeries());
+
+            const total = entries.reduce(
+
+                (sum, entry) => sum + entry[1],
+
+                0
+
+            );
+
+            document
+
+                .getElementById("value")
+
+                .textContent = money(total);
+
+            document
+
+                .getElementById("caption")
+
+                .textContent =
+
+                    "Total Sales · " +
+
+                    (
+
+                        view === "year" ||
+
+                        selectedYear === "All"
+
+                            ? "2023–2025"
+
+                            : selectedYear
+
+                    );
+
+            const max = Math.max(
+
+                ...entries.map(entry => entry[1])
+
+            );
+
+            entries.forEach(([name, value], index) => {
+
+                const column =
+
+                    document.createElement("div");
+
+                column.className = "bar-col";
+
+                const bar =
+
+                    document.createElement("button");
+
+                bar.className = "bar";
+
+                bar.style.height =
+
+                    (value / max * 82) + "%";
+
+                bar.setAttribute(
+
+                    "aria-label",
+
+                    name + " " + money(value)
+
+                );
+
+                if (index === 0) {
+
+                    bar.classList.add("selected");
+
+                }
+
+                function showDetail() {
+
+                    detail.textContent =
+
+                        name + " · " + money(value);
+
+                }
+
+                bar.onmouseenter = showDetail;
+
+                bar.onfocus = showDetail;
+
+                bar.onclick = () => {
+
+                    chart
+
+                        .querySelectorAll(".bar")
+
+                        .forEach(item => {
+
+                            item.classList.remove(
+
+                                "selected"
+
+                            );
+
+                        });
+
+                    bar.classList.add("selected");
+
+                    showDetail();
+
+                };
+
+                const label =
+
+                    document.createElement("span");
+
+                label.className = "bar-label";
+
+                label.textContent = name;
+
+                column.append(bar, label);
+
+                chart.appendChild(column);
+
+            });
+
+            detail.textContent =
+
+                entries[0][0] +
+
+                " · " +
+
+                money(entries[0][1]);
+
+        }
+
+        // Switch between chart views
+
+        document
+
+            .querySelectorAll("#views button")
+
+            .forEach(button => {
+
+                button.onclick = () => {
+
+                    view = button.dataset.view;
+
+                    selectedYear = "All";
+
+                    renderChart();
+
+                };
+
+            });
+
+        // Dark and light theme
+
+        document
+
+            .getElementById("theme")
+
+            .onclick = () => {
+
+                const root =
+
+                    document.documentElement;
+
+                const isLight =
+
+                    root.dataset.theme === "light";
+
+                root.dataset.theme =
+
+                    isLight ? "dark" : "light";
+
+                document
+
+                    .getElementById("theme")
+
+                    .textContent =
+
+                        isLight ? "☼" : "☾";
+
+            };
+
+        // Dashboard popup
+
+        const viewer =
+
+            document.getElementById("viewer");
+
+        document
+
+            .getElementById("preview")
+
+            .onclick = () => viewer.showModal();
+
+        document
+
+            .getElementById("close")
+
+            .onclick = () => viewer.close();
+
+        viewer.onclick = event => {
+
+            if (event.target === viewer) {
+
+                viewer.close();
+
+            }
+
+        };
+
+        // Load chart on opening website
+
+        renderChart();
+
+    </script>
+
+</body>
+
+</html>
